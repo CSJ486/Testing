@@ -1,0 +1,77 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidKanbanTask(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             data.description is string && data.description.size() <= 1000 &&
+             data.column is string && data.column in ['BACKLOG', 'TODAY', 'IN_PROGRESS', 'DONE'] &&
+             data.priority is string && data.priority in ['LOW', 'MEDIUM', 'HIGH', 'URGENT'] &&
+             data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 1000000000000 &&
+             data.dueDateEpochDay is int && data.dueDateEpochDay >= -1 && data.dueDateEpochDay <= 100000 &&
+             data.labels is list && data.labels.size() <= 5 &&
+             (data.labels.size() == 0 || (data.labels[0] is string && data.labels[0].size() <= 24)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/tasks/{taskId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(taskId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(taskId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'title', 'description', 'column', 'priority',
+                         'sortOrder', 'dueDateEpochDay', 'labels', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'title', 'description', 'column', 'priority',
+                         'sortOrder', 'dueDateEpochDay', 'labels', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidKanbanTask(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(taskId) &&
+                       isValidKanbanTask(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         // Action: Move or reorder card across/within columns
+                         incoming().diff(existing()).affectedKeys().hasOnly(['column', 'sortOrder', 'updatedAt']) ||
+                         // Action: Edit full card details
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title', 'description', 'column', 'priority',
+                           'sortOrder', 'dueDateEpochDay', 'labels', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(taskId);
+    }
+  }
+}

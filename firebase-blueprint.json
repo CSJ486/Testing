@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "KanbanTask": {
+      "title": "KanbanTask",
+      "description": "A single task card on the user's Kanban board.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Task title (1 to 160 characters)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional task notes or acceptance details (0 to 1000 characters)."
+        },
+        "column": {
+          "type": "string",
+          "enum": ["BACKLOG", "TODAY", "IN_PROGRESS", "DONE"],
+          "description": "Current Kanban column status."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["LOW", "MEDIUM", "HIGH", "URGENT"],
+          "description": "Color-coded priority level."
+        },
+        "sortOrder": {
+          "type": "integer",
+          "description": "Position index within the column for drag-and-drop and keyboard ordering."
+        },
+        "dueDateEpochDay": {
+          "type": "integer",
+          "description": "Due date as UTC epoch day, or -1 if unset."
+        },
+        "labels": {
+          "type": "array",
+          "description": "Up to 5 short category labels attached to the task."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned creation timestamp via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-assigned last update timestamp via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "description",
+        "column",
+        "priority",
+        "sortOrder",
+        "dueDateEpochDay",
+        "labels",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": {
+        "$ref": "#/entities/KanbanTask"
+      },
+      "description": "User-isolated collection of Kanban tasks."
+    }
+  }
+}

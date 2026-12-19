@@ -1,0 +1,6 @@
+{
+  "name": "FlowBoard",
+  "description": "Keyboard-friendly Kanban task board with drag-and-drop columns, priority labels, due dates, instant search, and quick task creation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

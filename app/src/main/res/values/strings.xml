@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">FlowBoard</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="auth_hero_desc">FlowBoard Kanban board preview</string>
+    <string name="auth_headline">Precision Kanban for fast movers</string>
+    <string name="auth_subhead">Organize work across Backlog, Today, In Progress, and Done with instant search, color-coded priorities, and full keyboard control.</string>
+    <string name="auth_footer_note">Tasks sync securely to your personal cloud board.</string>
+    <string name="search_placeholder">Instant search tasks, labels, priorities...</string>
+    <string name="clear_search">Clear search</string>
+    <string name="quick_add_placeholder">Quick add task... (Press N, Enter to create)</string>
+    <string name="new_task_title">New Task</string>
+    <string name="edit_task_title">Edit Task</string>
+    <string name="close_dialog">Close</string>
+    <string name="task_title_label">Task title</string>
+    <string name="task_title_placeholder">What needs to ship?</string>
+    <string name="task_notes_label">Notes</string>
+    <string name="task_notes_placeholder">Context, links, or acceptance criteria...</string>
+    <string name="column_label">Column</string>
+    <string name="priority_label">Priority</string>
+    <string name="due_date_none">Due Date · None</string>
+    <string name="labels_label">Labels (comma separated)</string>
+    <string name="labels_placeholder">Design, API, Release</string>
+    <string name="delete_action">Delete</string>
+    <string name="cancel_action">Cancel</string>
+    <string name="create_task_action">Create Task</string>
+    <string name="save_task_action">Save Changes</string>
+    <string name="drag_task_handle">Drag task card</string>
+    <string name="move_column_left">Move task left</string>
+    <string name="move_column_right">Move task right</string>
+    <string name="keyboard_shortcuts_title">Keyboard Shortcuts</string>
+    <string name="sign_out_action">Sign out</string>
+    <string name="loading_board">Syncing your Kanban board...</string>
+</resources>
